@@ -1,7 +1,9 @@
 package edu.yeditepe.acm431.taskmanager.data
 
+import androidx.annotation.IntegerRes
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.flowOf
 
@@ -29,6 +31,7 @@ class TaskRepository {
     fun observeTasks(): Flow<List<Task>> {
         // TODO Q4-1: Return the task stream as a read-only Flow.
         // Hint: use _tasks.asStateFlow().
+        _tasks.asStateFlow()
         return flowOf(initialTasks)
     }
 
@@ -39,6 +42,11 @@ class TaskRepository {
         // TODO Q3-1: Create a Task with a unique id and append it to _tasks.value.
         // Suggested description: "No description provided."
         // Do not replace the entire existing list.
+        val new_task=Task(7,"title","No description provided.",false)
+        var index = _tasks.value.lastIndex
+
+
+
     }
 
     /**
@@ -47,5 +55,6 @@ class TaskRepository {
     suspend fun updateTaskCompletion(taskId: Int, isCompleted: Boolean) {
         // TODO Q3-2: Update only the task whose id matches taskId.
         // Keep all other task properties and list entries unchanged.
+
     }
 }
